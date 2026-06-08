@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revanth Dinesh — Operations · Strategy · Growth</title>
+  <meta name="description" content="Revanth Dinesh — Operations, Strategy & Commercial Growth professional based in Bengaluru.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0C0B09; --surface: #131210; --surface2: #1A1916;
+      --gold: #C8922A; --gold-light: #E8B85A; --gold-dim: rgba(200,146,42,0.1);
+      --gold-glow: rgba(200,146,42,0.25); --white: #F5F0E6; --muted: #6A6560;
+      --border: rgba(200,146,42,0.15);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; cursor: none; }
+
+    /* CUSTOM CURSOR */
+    .cursor { position: fixed; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width 0.2s, height 0.2s, background 0.2s; }
+    .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid var(--gold-light); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all 0.12s ease; opacity: 0.6; }
+    body:hover .cursor { opacity: 1; }
+    a:hover ~ .cursor, button:hover ~ .cursor { width: 14px; height: 14px; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 22px 64px; background: rgba(12,11,9,0); backdrop-filter: blur(0px); border-bottom: 1px solid transparent; transition: all 0.4s ease; }
+    nav.scrolled { background: rgba(12,11,9,0.92); backdrop-filter: blur(16px); border-bottom-color: var(--border); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold-light); text-decoration: none; letter-spacing: 0.02em; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.25s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.3s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { padding: 8px 20px; border: 1px solid var(--gold) !important; color: var(--gold-light) !important; border-radius: 2px; }
+    .nav-cta:hover { background: var(--gold-dim); }
+    .nav-cta::after { display: none !important; }
+
+    /* CANVAS PARTICLES */
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 64px 88px; position: relative; overflow: hidden; }
+    .hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+    .hero-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(200,146,42,0.12) 0%, transparent 70%); top: 5%; right: 5%; animation: orbFloat 8s ease-in-out infinite; }
+    .hero-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(200,146,42,0.06) 0%, transparent 70%); bottom: 10%; left: 10%; animation: orbFloat 11s ease-in-out infinite reverse; }
+    @keyframes orbFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-40px) scale(1.08); } }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; margin-bottom: 24px; opacity: 0; animation: slideUp 0.7s 0.3s ease forwards; display: flex; align-items: center; gap: 14px; }
+    .hero-label::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+    .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(4rem, 9vw, 8.5rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.02em; opacity: 0; animation: slideUp 0.8s 0.45s ease forwards; }
+    .hero-name .line2 { color: var(--gold-light); font-style: italic; display: block; }
+    .hero-tagline { font-size: 1rem; color: var(--muted); font-weight: 400; margin-top: 24px; letter-spacing: 0.05em; opacity: 0; animation: slideUp 0.7s 0.6s ease forwards; }
+    .hero-metrics { display: flex; gap: 0; margin-top: 60px; padding-top: 44px; border-top: 1px solid var(--border); opacity: 0; animation: slideUp 0.7s 0.75s ease forwards; }
+    .metric { padding-right: 48px; border-right: 1px solid var(--border); margin-right: 48px; }
+    .metric:last-child { border-right: none; }
+    .metric-val { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+    .metric-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 6px; }
+    .hero-actions { display: flex; gap: 14px; margin-top: 44px; opacity: 0; animation: slideUp 0.7s 0.9s ease forwards; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; background: var(--gold); color: var(--bg); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.25s; position: relative; overflow: hidden; }
+    .btn-primary::before { content: ''; position: absolute; inset: 0; background: var(--gold-light); transform: translateX(-101%); transition: transform 0.3s ease; }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-primary:hover::before { transform: translateX(0); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(200,146,42,0.3); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; border: 1px solid var(--border); color: var(--white); font-weight: 400; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.25s; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-2px); }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* SCROLL INDICATOR */
+    .scroll-hint { position: absolute; bottom: 40px; right: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: slideUp 0.6s 1.2s ease forwards; }
+    .scroll-hint span { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; color: var(--muted); text-transform: uppercase; writing-mode: vertical-rl; }
+    .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%,100% { transform: scaleY(1); opacity: 0.6; } 50% { transform: scaleY(1.3); opacity: 1; } }
+
+    /* SECTIONS */
+    section { padding: 110px 64px; position: relative; }
+    .section-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+    .section-label::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 700; line-height: 1.1; margin-bottom: 56px; }
+    .section-title em { color: var(--gold-light); font-style: italic; }
+
+    /* REVEAL ANIMATION */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.in { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.in { opacity: 1; transform: translateX(0); }
+
+    /* ABOUT */
+    .about { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 100px; align-items: start; }
+    .about-text p { font-size: 1.02rem; color: #C0BAB0; margin-bottom: 22px; line-height: 1.9; }
+    .about-text strong { color: var(--white); font-weight: 500; }
+    .pillar { display: flex; align-items: flex-start; gap: 18px; padding: 18px 22px; background: var(--surface2); border-left: 2px solid transparent; border-radius: 0 4px 4px 0; margin-bottom: 10px; transition: border-color 0.3s, background 0.3s, transform 0.3s; cursor: default; }
+    .pillar:hover { border-left-color: var(--gold); background: rgba(200,146,42,0.05); transform: translateX(4px); }
+    .pillar-icon { font-size: 1.2rem; margin-top: 2px; flex-shrink: 0; }
+    .pillar-name { font-size: 0.88rem; font-weight: 600; color: var(--white); }
+    .pillar-desc { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+
+    /* EXPERIENCE */
+    .experience { background: var(--bg); }
+    .exp-item { display: grid; grid-template-columns: 200px 1fr; gap: 48px; padding: 52px 0; border-bottom: 1px solid var(--border); }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-period { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 8px; }
+    .exp-company { font-size: 0.84rem; color: var(--muted); }
+    .exp-badge { display: inline-block; margin-top: 10px; padding: 3px 10px; border: 1px solid var(--border); border-radius: 20px; font-size: 0.66rem; color: var(--gold); letter-spacing: 0.06em; }
+    .exp-role { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 600; margin-bottom: 12px; line-height: 1.2; }
+    .exp-summary { font-size: 0.9rem; color: #A0998F; margin-bottom: 22px; line-height: 1.8; font-style: italic; }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .exp-bullets li { font-size: 0.86rem; color: #9A9590; padding-left: 22px; position: relative; transition: color 0.2s; }
+    .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 0.75rem; top: 2px; }
+    .exp-bullets li:hover { color: var(--white); }
+    .exp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .chip { padding: 5px 14px; background: var(--gold-dim); border: 1px solid rgba(200,146,42,0.2); border-radius: 2px; font-size: 0.72rem; color: var(--gold-light); font-family: 'DM Mono', monospace; transition: background 0.2s, border-color 0.2s; }
+    .chip:hover { background: rgba(200,146,42,0.18); border-color: var(--gold); }
+
+    /* SCOOPFUL */
+    .casestudy { background: var(--surface); }
+    .cs-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-bottom: 64px; padding-bottom: 52px; border-bottom: 1px solid var(--border); }
+    .cs-brand-tag { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 14px; }
+    .cs-headline { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; line-height: 1.2; }
+    .cs-body { font-size: 0.92rem; color: #A0998F; line-height: 1.85; margin-top: 16px; }
+    .cs-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
+    .cs-stat { background: var(--surface2); padding: 32px 24px; text-align: center; transition: background 0.3s; }
+    .cs-stat:hover { background: rgba(200,146,42,0.06); }
+    .cs-stat-val { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+    .cs-stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 8px; }
+    .cs-domains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .cs-domain { padding: 26px; background: var(--surface2); border-top: 2px solid var(--gold); transition: transform 0.3s, box-shadow 0.3s; }
+    .cs-domain:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+    .cs-domain-name { font-size: 0.76rem; font-weight: 600; color: var(--gold-light); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+    .cs-domain ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .cs-domain ul li { font-size: 0.78rem; color: var(--muted); padding-left: 14px; position: relative; }
+    .cs-domain ul li::before { content: '·'; position: absolute; left: 0; color: var(--gold); font-size: 1.4rem; line-height: 0.9; }
+
+    /* SKILLS */
+    .skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .skill-group { padding: 28px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 2px; transition: border-color 0.3s, transform 0.3s; }
+    .skill-group:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .skill-group-name { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag { padding: 4px 10px; border: 1px solid var(--border); border-radius: 2px; font-size: 0.72rem; color: var(--muted); transition: color 0.2s, border-color 0.2s; }
+    .skill-group:hover .skill-tag { color: #C0BAB0; border-color: rgba(200,146,42,0.2); }
+
+    /* IMPACT */
+    .impact { background: var(--surface); }
+    .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .impact-card { padding: 38px 30px; background: var(--surface2); border: 1px solid var(--border); border-radius: 2px; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+    .impact-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .impact-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 120%, rgba(200,146,42,0.06) 0%, transparent 60%); opacity: 0; transition: opacity 0.3s; }
+    .impact-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .impact-card:hover::after { opacity: 1; }
+    .impact-icon { font-size: 1.6rem; margin-bottom: 18px; }
+    .impact-title { font-weight: 600; font-size: 0.92rem; color: var(--white); margin-bottom: 10px; }
+    .impact-body { font-size: 0.8rem; color: var(--muted); line-height: 1.75; }
+    .impact-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold-light); margin-top: 20px; }
+
+    /* MARQUEE */
+    .marquee-wrap { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 18px 0; background: var(--surface); }
+    .marquee-track { display: flex; gap: 0; animation: marquee 22s linear infinite; white-space: nowrap; }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-item { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.16em; text-transform: uppercase; padding: 0 40px; border-right: 1px solid var(--border); }
+    .marquee-item span { color: var(--gold); margin-right: 8px; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* CONTACT */
+    .contact { background: var(--bg); text-align: center; padding: 130px 64px; }
+    .contact-ring { width: 300px; height: 300px; border-radius: 50%; border: 1px solid var(--border); margin: 0 auto 60px; display: flex; align-items: center; justify-content: center; position: relative; animation: ringRotate 20s linear infinite; }
+    .contact-ring::before { content: ''; position: absolute; inset: 16px; border-radius: 50%; border: 1px solid rgba(200,146,42,0.1); }
+    .contact-ring-dot { position: absolute; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; top: -4px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 12px var(--gold); }
+    @keyframes ringRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .contact-inner { position: absolute; text-align: center; animation: ringRotate 20s linear infinite reverse; }
+    .contact-available { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+    .contact-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin-bottom: 20px; }
+    .contact-title em { color: var(--gold-light); font-style: italic; }
+    .contact-sub { font-size: 0.95rem; color: var(--muted); max-width: 500px; margin: 0 auto 48px; line-height: 1.8; }
+    .contact-links { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin-top: 44px; }
+    .contact-link { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.25s; padding: 12px 0; border-bottom: 1px solid transparent; transition: all 0.25s; }
+    .contact-link:hover { color: var(--gold-light); border-bottom-color: var(--gold); }
+    .contact-link .icon { color: var(--gold); font-size: 1rem; }
+
+    /* FOOTER */
+    footer { padding: 28px 64px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      nav { padding: 18px 28px; }
+      .nav-links { gap: 20px; }
+      section { padding: 80px 28px; }
+      .hero { padding: 0 28px 64px; }
+      .hero-metrics { flex-wrap: wrap; gap: 28px; }
+      .about-grid, .cs-intro, .exp-item { grid-template-columns: 1fr; gap: 36px; }
+      .cs-domains { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .impact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-name { font-size: 3rem; }
+      .hero-metrics { gap: 20px; }
+      .metric { padding-right: 20px; margin-right: 20px; }
+      .metric-val { font-size: 1.8rem; }
+      .hero-actions { flex-direction: column; }
+      .cs-domains, .skills-grid { grid-template-columns: 1fr; }
+      .contact-ring { width: 200px; height: 200px; }
+      footer { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">RD</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#scoopful">Scoopful</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-inner">
+    <div class="hero-label">Bengaluru, India · Open to Work</div>
+    <h1 class="hero-name">Revanth<span class="line2">Dinesh</span></h1>
+    <p class="hero-tagline">Operations · Strategy · Commercial Growth · Supply Chain · Business Development</p>
+    <div class="hero-metrics">
+      <div class="metric"><div class="metric-val" data-count="8000" data-suffix="+">0</div><div class="metric-label">Customer Orders</div></div>
+      <div class="metric"><div class="metric-val" data-prefix="₹" data-count="3" data-suffix="L+">0</div><div class="metric-label">Weekly Revenue</div></div>
+      <div class="metric"><div class="metric-val" data-count="20" data-suffix="+">0</div><div class="metric-label">SKUs Launched</div></div>
+      <div class="metric"><div class="metric-val" data-count="5000" data-suffix="+">0</div><div class="metric-label">Students Reached</div></div>
+    </div>
+    <div class="hero-actions">
+      <a href="#scoopful" class="btn-primary"><span>View Case Study</span></a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+      <a href="https://www.linkedin.com/in/rd24" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span>✦</span>Operations</span>
+    <span class="marquee-item"><span>✦</span>Strategy</span>
+    <span class="marquee-item"><span>✦</span>Supply Chain</span>
+    <span class="marquee-item"><span>✦</span>Category Management</span>
+    <span class="marquee-item"><span>✦</span>Business Development</span>
+    <span class="marquee-item"><span>✦</span>P&L Ownership</span>
+    <span class="marquee-item"><span>✦</span>Commercial Growth</span>
+    <span class="marquee-item"><span>✦</span>Procurement</span>
+    <span class="marquee-item"><span>✦</span>Marketplace Ops</span>
+    <span class="marquee-item"><span>✦</span>Stakeholder Management</span>
+    <span class="marquee-item"><span>✦</span>Operations</span>
+    <span class="marquee-item"><span>✦</span>Strategy</span>
+    <span class="marquee-item"><span>✦</span>Supply Chain</span>
+    <span class="marquee-item"><span>✦</span>Category Management</span>
+    <span class="marquee-item"><span>✦</span>Business Development</span>
+    <span class="marquee-item"><span>✦</span>P&L Ownership</span>
+    <span class="marquee-item"><span>✦</span>Commercial Growth</span>
+    <span class="marquee-item"><span>✦</span>Procurement</span>
+    <span class="marquee-item"><span>✦</span>Marketplace Ops</span>
+    <span class="marquee-item"><span>✦</span>Stakeholder Management</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">01 — About</div>
+  <div class="about-grid">
+    <div class="about-text reveal-left">
+      <h2 class="section-title">Built a brand.<br><em>Scaled it.</em><br>Now doing it again.</h2>
+      <p>I'm an <strong>entrepreneurial operator</strong> who founded and scaled Scoopful — a D2C ice cream brand — from zero to ₹3L+ weekly revenue, owning every function from cold-chain sourcing to digital channels and P&L.</p>
+      <p>Before that, I spent time at <strong>IKEA</strong> learning what operational discipline and customer-first thinking look like at scale. Then moved into <strong>B2B business development</strong>, building institutional partnerships across engineering colleges and corporates.</p>
+      <p>I work best at the intersection of <strong>execution and strategy</strong> — where building systems, driving commercial outcomes, and solving hard operational problems is the daily job.</p>
+      <div style="margin-top:36px;"><a href="mailto:revanthwork2021@gmail.com" class="btn-primary"><span>Download Resume ↓</span></a></div>
+    </div>
+    <div class="reveal-right">
+      <div class="pillar"><div class="pillar-icon">⚙️</div><div><div class="pillar-name">Operations & Strategy</div><div class="pillar-desc">End-to-end ops ownership, SOPs, process design, P&L</div></div></div>
+      <div class="pillar"><div class="pillar-icon">📦</div><div><div class="pillar-name">Supply Chain & Procurement</div><div class="pillar-desc">Sourcing, vendor management, cold-chain, demand planning</div></div></div>
+      <div class="pillar"><div class="pillar-icon">📊</div><div><div class="pillar-name">Category Management</div><div class="pillar-desc">SKU management, pricing strategy, marketplace ops</div></div></div>
+      <div class="pillar"><div class="pillar-icon">🤝</div><div><div class="pillar-name">Business Development</div><div class="pillar-desc">Partnerships, stakeholder management, contract negotiation</div></div></div>
+      <div class="pillar"><div class="pillar-icon">📈</div><div><div class="pillar-name">Commercial Growth</div><div class="pillar-desc">Revenue growth, marketplace scaling, customer acquisition</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">02 — Experience</div>
+  <h2 class="section-title reveal">Where I've <em>built</em> things.</h2>
+  <div>
+    <div class="exp-item reveal">
+      <div>
+        <div class="exp-period">NOV 2023 – PRESENT</div>
+        <div class="exp-company">Scoopful · Bengaluru</div>
+        <div class="exp-badge">Founder-led</div>
+      </div>
+      <div>
+        <div class="exp-role">Head of Operations & Strategy</div>
+        <p class="exp-summary">Founded and scaled a D2C ice cream brand with full ownership of all business functions — operations, supply chain, commercial growth, and P&L.</p>
+        <ul class="exp-bullets">
+          <li>Built entire operating system from scratch — procurement, cold-chain logistics, inventory planning, fulfilment, and financial oversight</li>
+          <li>Scaled to ₹3L+ weekly revenue through marketplace growth, pricing strategy, and commercial execution</li>
+          <li>Managed 20+ SKUs with full pricing, margin, and inventory ownership</li>
+          <li>Fulfilled 8,000+ orders across Swiggy, Zomato, ONDC, and offline with high reliability</li>
+          <li>Built vendor and partner network from scratch — manufacturers, logistics, packaging, and channel partners</li>
+          <li>Developed SOPs, process frameworks, quality standards, and performance reporting systems</li>
+        </ul>
+        <div class="exp-chips">
+          <span class="chip">₹3L+ Weekly Revenue</span><span class="chip">8,000+ Orders</span><span class="chip">20+ SKUs</span><span class="chip">Cold-Chain Ops</span><span class="chip">Full P&L</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div>
+        <div class="exp-period">JUL 2025 – FEB 2026</div>
+        <div class="exp-company">ABC Technology · Bengaluru</div>
+        <div class="exp-badge">B2B · EdTech</div>
+      </div>
+      <div>
+        <div class="exp-role">Business Development Manager</div>
+        <p class="exp-summary">Led BD initiatives and institutional partnerships across engineering colleges and corporates for a workforce training company.</p>
+        <ul class="exp-bullets">
+          <li>Built institutional relationships with engineering colleges and corporate hiring partners across Bengaluru and Vijayawada</li>
+          <li>Enabled 500+ students to secure first employment through structured placement drives</li>
+          <li>Onboarded 4 hiring companies for BIT by converting alumni networks into structured partnerships</li>
+          <li>Conducted workshops reaching 5,000+ students; negotiated institutional MOUs and partnership agreements</li>
+        </ul>
+        <div class="exp-chips">
+          <span class="chip">500+ Placements</span><span class="chip">5,000+ Students</span><span class="chip">Institutional BD</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div>
+        <div class="exp-period">JUN 2022 – NOV 2023</div>
+        <div class="exp-company">IKEA India · Bengaluru</div>
+        <div class="exp-badge">Retail Ops</div>
+      </div>
+      <div>
+        <div class="exp-role">Recovery Co-worker</div>
+        <p class="exp-summary">Built foundational skills in operational discipline, merchandising, and customer-first thinking in a high-volume retail environment.</p>
+        <ul class="exp-bullets">
+          <li>Applied commercial merchandising principles to improve product visibility and customer conversion</li>
+          <li>Recognised internally for customer engagement, product knowledge, and proactive problem-solving</li>
+          <li>Coordinated cross-functionally with warehouse, logistics, sales, and customer service teams</li>
+        </ul>
+        <div class="exp-chips">
+          <span class="chip">Retail Operations</span><span class="chip">Customer Experience</span><span class="chip">Process Discipline</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOOPFUL CASE STUDY -->
+<section class="casestudy" id="scoopful">
+  <div class="section-label">03 — Case Study</div>
+  <div class="cs-intro">
+    <div class="reveal-left">
+      <div class="cs-brand-tag">Scoopful · D2C Ice Cream Brand · Active</div>
+      <h2 class="cs-headline">Building a Brand from Zero to Operating Scale</h2>
+      <p class="cs-body">A clean-label ice cream brand built from scratch in a temperature-sensitive, operationally complex category. Full ownership across sourcing, manufacturing coordination, cold-chain logistics, pricing, digital distribution, and P&L — under real-world constraints of capital, demand volatility, and execution risk.</p>
+    </div>
+    <div class="cs-stats reveal-right">
+      <div class="cs-stat"><div class="cs-stat-val" data-count="20" data-suffix="+">0</div><div class="cs-stat-label">SKUs Launched</div></div>
+      <div class="cs-stat"><div class="cs-stat-val" data-count="8000" data-suffix="+">0</div><div class="cs-stat-label">Customer Orders</div></div>
+      <div class="cs-stat"><div class="cs-stat-val" data-prefix="₹" data-count="3" data-suffix="L+">0</div><div class="cs-stat-label">Weekly Revenue</div></div>
+      <div class="cs-stat"><div class="cs-stat-val" data-count="10000" data-suffix="+">0</div><div class="cs-stat-label">Free Scoops (CSR)</div></div>
+    </div>
+  </div>
+  <div class="cs-domains">
+    <div class="cs-domain reveal"><div class="cs-domain-name">Operations & Supply Chain</div><ul><li>Cold-chain logistics management</li><li>Inventory & demand planning</li><li>Fulfilment reliability</li><li>SOPs & quality controls</li></ul></div>
+    <div class="cs-domain reveal"><div class="cs-domain-name">Sourcing & Procurement</div><ul><li>Vendor discovery & onboarding</li><li>Cost benchmarking</li><li>Contract negotiation</li><li>Packaging vendor management</li></ul></div>
+    <div class="cs-domain reveal"><div class="cs-domain-name">Finance & P&L</div><ul><li>Pricing strategy</li><li>Reverse COGS modelling</li><li>Margin optimisation</li><li>Cash flow planning</li></ul></div>
+    <div class="cs-domain reveal"><div class="cs-domain-name">Growth & Channels</div><ul><li>Swiggy, Zomato, ONDC ops</li><li>Marketing ROI & CAC tracking</li><li>Customer experience ownership</li><li>Digital acquisition campaigns</li></ul></div>
+    <div class="cs-domain reveal"><div class="cs-domain-name">Governance & Compliance</div><ul><li>Regulatory compliance & licensing</li><li>Contract enforcement</li><li>Process documentation</li><li>Risk management</li></ul></div>
+    <div class="cs-domain reveal"><div class="cs-domain-name">Community Impact</div><ul><li>10,000+ free scoops distributed</li><li>ScoopfulCares CSR program</li><li>Hunger relief partnerships</li><li>Volunteer coordination</li></ul></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-label">04 — Capabilities</div>
+  <h2 class="section-title reveal">What I bring to the <em>table.</em></h2>
+  <div class="skills-grid">
+    <div class="skill-group reveal"><div class="skill-group-name">Strategy & Ops</div><div class="skill-tags"><span class="skill-tag">Business Strategy</span><span class="skill-tag">P&L Ownership</span><span class="skill-tag">Process Design</span><span class="skill-tag">SOPs</span><span class="skill-tag">Project Management</span><span class="skill-tag">Performance Dashboards</span></div></div>
+    <div class="skill-group reveal"><div class="skill-group-name">Supply Chain</div><div class="skill-tags"><span class="skill-tag">Procurement</span><span class="skill-tag">Vendor Management</span><span class="skill-tag">Inventory Planning</span><span class="skill-tag">Demand Forecasting</span><span class="skill-tag">Cold-Chain Logistics</span></div></div>
+    <div class="skill-group reveal"><div class="skill-group-name">Commercial & Growth</div><div class="skill-tags"><span class="skill-tag">Category Management</span><span class="skill-tag">Pricing Strategy</span><span class="skill-tag">Marketplace Ops</span><span class="skill-tag">Revenue Growth</span><span class="skill-tag">Customer Acquisition</span></div></div>
+    <div class="skill-group reveal"><div class="skill-group-name">Business Development</div><div class="skill-tags"><span class="skill-tag">Strategic Partnerships</span><span class="skill-tag">Stakeholder Mgmt</span><span class="skill-tag">Contract Management</span><span class="skill-tag">Negotiation</span><span class="skill-tag">Market Research</span></div></div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact">
+  <div class="section-label">05 — Community</div>
+  <h2 class="section-title reveal">Beyond the <em>numbers.</em></h2>
+  <div class="impact-grid">
+    <div class="impact-card reveal"><div class="impact-icon">🍽️</div><div class="impact-title">Robin Hood Army</div><div class="impact-body">Volunteer and Operations Lead for 8+ years. Coordinated food drives, volunteer management, and large-scale community outreach benefiting thousands across Bengaluru.</div><div class="impact-num">8+ Years</div></div>
+    <div class="impact-card reveal"><div class="impact-icon">🍦</div><div class="impact-title">ScoopfulCares</div><div class="impact-body">Built a CSR program into the brand from day one. Distributed 10,000+ free scoops through hunger relief and community initiatives across Bengaluru.</div><div class="impact-num">10,000+ Scoops</div></div>
+    <div class="impact-card reveal"><div class="impact-icon">🎓</div><div class="impact-title">Student Enablement</div><div class="impact-body">Through placement drives at ABC Technology, enabled 500+ students across Bengaluru and Vijayawada to secure their first employment opportunities.</div><div class="impact-num">500+ Placed</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label" style="justify-content:center;">06 — Let's Talk</div>
+  <div class="contact-ring">
+    <div class="contact-ring-dot"></div>
+    <div class="contact-inner">
+      <div class="contact-available">Available Now</div>
+    </div>
+  </div>
+  <h2 class="contact-title reveal">Open to <em>opportunities</em><br>across Bengaluru.</h2>
+  <p class="contact-sub reveal">Operations · Commercial Strategy · Business Development · Supply Chain · Category Management · Chief of Staff</p>
+  <a href="mailto:revanthwork2021@gmail.com" class="btn-primary reveal"><span>Send a Message →</span></a>
+  <div class="contact-links reveal">
+    <a href="mailto:revanthwork2021@gmail.com" class="contact-link"><span class="icon">✉</span> revanthwork2021@gmail.com</a>
+    <a href="tel:9741947132" class="contact-link"><span class="icon">☏</span> +91 97419 47132</a>
+    <a href="https://www.linkedin.com/in/rd24" target="_blank" class="contact-link"><span class="icon">in</span> linkedin.com/in/rd24</a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Revanth Dinesh · Bengaluru, India</div>
+  <div style="display:flex;gap:24px;">
+    <a href="https://www.linkedin.com/in/rd24" style="color:var(--muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='var(--muted)'">LinkedIn</a>
+    <span>revanthdinesh.info</span>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+function animRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); }
+animRing();
+document.querySelectorAll('a, button').forEach(el => { el.addEventListener('mouseenter', () => { cursor.style.width = '14px'; cursor.style.height = '14px'; ring.style.width = '52px'; ring.style.height = '52px'; }); el.addEventListener('mouseleave', () => { cursor.style.width = '8px'; cursor.style.height = '8px'; ring.style.width = '36px'; ring.style.height = '36px'; }); });
+
+// NAV SCROLL
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+
+// PARTICLES
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+for (let i = 0; i < 55; i++) {
+  particles.push({ x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.2+0.3, vx: (Math.random()-0.5)*0.25, vy: (Math.random()-0.5)*0.25, a: Math.random()*0.4+0.05 });
+}
+function drawParticles() {
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p => {
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(200,146,42,${p.a})`; ctx.fill();
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+  });
+  // draw connections
+  particles.forEach((p, i) => {
+    particles.slice(i+1).forEach(q => {
+      const d = Math.hypot(p.x-q.x, p.y-q.y);
+      if (d < 120) { ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.strokeStyle = `rgba(200,146,42,${0.06*(1-d/120)})`; ctx.lineWidth=0.5; ctx.stroke(); }
+    });
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// COUNTER ANIMATION
+function animateCounter(el) {
+  const target = parseInt(el.dataset.count);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+  function update(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    const val = Math.floor(ease * target);
+    el.textContent = prefix + (val >= 1000 ? val.toLocaleString() : val) + suffix;
+    if (t < 1) requestAnimationFrame(update);
+    else el.textContent = prefix + (target >= 1000 ? target.toLocaleString() : target) + suffix;
+  }
+  requestAnimationFrame(update);
+}
+
+// INTERSECTION OBSERVER
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), (e.target.dataset.delay || 0));
+      // Trigger counters
+      e.target.querySelectorAll('[data-count]').forEach(counter => animateCounter(counter));
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el, i) => {
+  el.dataset.delay = (i % 5) * 80;
+  io.observe(el);
+});
+
+// Trigger hero counters on load
+setTimeout(() => {
+  document.querySelectorAll('.hero-metrics [data-count]').forEach(el => animateCounter(el));
+}, 900);
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 80, behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>

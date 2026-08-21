@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revanth Dinesh — Card</title>
+<meta name="description" content="Revanth Dinesh — building brands across product, packaging and growth. Scoopful, HUNGRYBLR, portfolio and contact.">
+<meta name="theme-color" content="#F6F2E9">
+<link rel="canonical" href="https://revanthdinesh.info/business">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Revanth Dinesh">
+<meta property="og:description" content="Building brands across product, packaging &amp; growth.">
+<meta property="og:url" content="https://revanthdinesh.info/business">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<!--
+  ─────────────────────────────────────────────────────────────
+  EDIT THESE TWO IF THEY EVER CHANGE — they appear once each,
+  in the "Reach me" block near the bottom of the <body>:
+     mailto:scoopsnswirlsicecream@gmail.com
+     https://wa.me/919019419413
+  WhatsApp format is country code + number, no +, no spaces.
+  ─────────────────────────────────────────────────────────────
+-->
+
+<style>
+  :root{
+    --paper:#F6F2E9;
+    --paper-deep:#EFE9DB;
+    --ink:#1C3A2E;
+    --stamp:#B0301C;
+    --rule:#CFC6B2;
+    --text:#23241F;
+    --muted:#6E6A5E;
+    --ease:cubic-bezier(.2,.7,.3,1);
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:var(--paper);
+    color:var(--text);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    /* faint ledger ruling, so the paper is never flat */
+    background-image:linear-gradient(to bottom,transparent 27px,rgba(28,58,46,.045) 28px);
+    background-size:100% 28px;
+  }
+
+  .sheet{
+    width:100%;
+    max-width:440px;
+    padding:28px 24px 40px;
+    display:flex;
+    flex-direction:column;
+    gap:34px;
+  }
+
+  /* ── running head ─────────────────────────── */
+  .head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:9px;
+  }
+  .mono{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:10px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .head .mono:last-child{color:var(--ink);}
+
+  /* ── masthead ─────────────────────────────── */
+  .name{
+    font-family:"Fraunces",Georgia,serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(46px,15vw,62px);
+    line-height:.92;
+    letter-spacing:-.02em;
+    color:var(--ink);
+    margin:0;
+  }
+  .name span{display:block;}
+  .name span:last-child{padding-left:.09em;}
+
+  .redrule{
+    height:3px;
+    width:64px;
+    background:var(--stamp);
+    margin:18px 0 14px;
+  }
+
+  .tagline{
+    margin:0;
+    max-width:30ch;
+    font-size:16.5px;
+    color:var(--text);
+  }
+
+  /* ── ledger blocks ────────────────────────── */
+  .block{display:flex;flex-direction:column;}
+
+  .block-label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:2px;
+  }
+  .block-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--rule);
+  }
+
+  .entry{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    gap:14px;
+    padding:15px 12px 15px 14px;
+    margin-left:-14px;
+    border-bottom:1px solid var(--rule);
+    text-decoration:none;
+    color:inherit;
+    position:relative;
+    transition:background .28s var(--ease);
+  }
+  .entry::before{
+    content:"";
+    position:absolute;
+    left:0;top:0;bottom:0;
+    width:3px;
+    background:var(--stamp);
+    transform:scaleY(0);
+    transform-origin:top;
+    transition:transform .28s var(--ease);
+  }
+  .entry:hover,.entry:focus-visible{background:var(--paper-deep);}
+  .entry:hover::before,.entry:focus-visible::before{transform:scaleY(1);}
+  .entry:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+
+  .entry-name{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:600;
+    font-size:23px;
+    line-height:1.15;
+    color:var(--ink);
+    display:block;
+  }
+  .entry-note{
+    display:block;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:10px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  .arrow{
+    font-size:17px;
+    color:var(--stamp);
+    transition:transform .28s var(--ease);
+  }
+  .entry:hover .arrow,.entry:focus-visible .arrow{transform:translate(3px,-3px);}
+
+  /* ── reach me ─────────────────────────────── */
+  .actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:14px;
+  }
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:15px 10px;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:11px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    text-decoration:none;
+    border:1px solid var(--ink);
+    transition:background .24s var(--ease),color .24s var(--ease);
+  }
+  .btn-solid{background:var(--ink);color:var(--paper);}
+  .btn-solid:hover,.btn-solid:focus-visible{background:var(--stamp);border-color:var(--stamp);}
+  .btn-line{background:transparent;color:var(--ink);}
+  .btn-line:hover,.btn-line:focus-visible{background:var(--ink);color:var(--paper);}
+  .btn:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;}
+
+  /* ── stamp ────────────────────────────────── */
+  .foot{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:16px;
+    padding-top:6px;
+  }
+  .stamp{
+    border:1.5px solid var(--stamp);
+    color:var(--stamp);
+    padding:7px 11px;
+    transform:rotate(-4deg);
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:9.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    line-height:1.5;
+    text-align:center;
+    opacity:.9;
+  }
+  .stamp b{display:block;font-weight:500;letter-spacing:.2em;}
+
+  /* ── entrance ─────────────────────────────── */
+  .rise{opacity:0;transform:translateY(9px);animation:rise .62s var(--ease) forwards;}
+  @keyframes rise{to{opacity:1;transform:none;}}
+
+  @media (prefers-reduced-motion:reduce){
+    .rise{animation:none;opacity:1;transform:none;}
+    *{transition-duration:.01ms !important;}
+  }
+
+  @media (max-width:360px){
+    .actions{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<main class="sheet">
+
+  <header class="head rise" style="animation-delay:0s">
+    <span class="mono">revanthdinesh.info</span>
+    <span class="mono">Bengaluru · IN</span>
+  </header>
+
+  <section class="rise" style="animation-delay:.07s">
+    <h1 class="name"><span>Revanth</span><span>Dinesh</span></h1>
+    <div class="redrule"></div>
+    <p class="tagline">Building brands across product, packaging &amp; growth.</p>
+  </section>
+
+  <section class="block rise" style="animation-delay:.16s">
+    <div class="block-label"><span class="mono">What I run</span></div>
+
+    <a class="entry" href="https://www.scoopful.in" target="_blank" rel="noopener">
+      <span>
+        <span class="entry-name">Scoopful</span>
+        <span class="entry-note">Ice cream · Scoops N Swirls LLP</span>
+      </span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <a class="entry" href="https://www.hungryblr.in" target="_blank" rel="noopener">
+      <span>
+        <span class="entry-name">HUNGRYBLR</span>
+        <span class="entry-note">F&amp;B founder community</span>
+      </span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <a class="entry" href="https://www.revanthdinesh.info" target="_blank" rel="noopener">
+      <span>
+        <span class="entry-name">Portfolio</span>
+        <span class="entry-note">The long version</span>
+      </span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <section class="block rise" style="animation-delay:.24s">
+    <div class="block-label"><span class="mono">Elsewhere</span></div>
+
+    <a class="entry" href="https://www.linkedin.com/in/rd24/" target="_blank" rel="noopener">
+      <span>
+        <span class="entry-name">LinkedIn</span>
+        <span class="entry-note">in/rd24</span>
+      </span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <a class="entry" href="https://www.instagram.com/rev_an_th_/" target="_blank" rel="noopener">
+      <span>
+        <span class="entry-name">Instagram</span>
+        <span class="entry-note">@rev_an_th_</span>
+      </span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <section class="block rise" style="animation-delay:.32s">
+    <div class="block-label"><span class="mono">Reach me</span></div>
+    <div class="actions">
+      <a class="btn btn-solid" href="mailto:scoopsnswirlsicecream@gmail.com?subject=Hello%20from%20your%20card">Email</a>
+      <a class="btn btn-line" href="https://wa.me/919019419413?text=Hi%20Revanth%20%E2%80%94%20I%20scanned%20your%20card." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </section>
+
+  <footer class="foot rise" style="animation-delay:.4s">
+    <span class="mono">Scanned from a card?<br>Good — say hello.</span>
+    <span class="stamp"><b>R · D</b>Bengaluru</span>
+  </footer>
+
+</main>
+
+</body>
+</html>

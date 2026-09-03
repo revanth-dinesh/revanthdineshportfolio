@@ -144,6 +144,28 @@ blockquote.pull cite{display:block;font-family:'IBM Plex Mono',monospace;font-st
 .think-card p{font-size:.88rem;color:var(--ink-soft);line-height:1.8;}
 .think-card strong{color:var(--ink);font-weight:600;}
 
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:54px;}
+.price-card{padding:36px 28px;background:var(--paper-soft);border:1px solid var(--line);border-radius:2px;position:relative;display:flex;flex-direction:column;}
+.price-card.featured{background:var(--forest);border-color:var(--forest);color:var(--paper);}
+.price-tag-note{position:absolute;top:-11px;right:24px;background:var(--stamp);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:1px;}
+.price-name{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--forest-deep);margin-bottom:16px;}
+.price-card.featured .price-name{color:var(--paper);opacity:.75;}
+.price-amount{font-family:'Fraunces',serif;font-weight:600;font-size:2.1rem;color:var(--ink);line-height:1;}
+.price-card.featured .price-amount{color:var(--paper);}
+.price-period{font-family:'IBM Plex Sans',sans-serif;font-size:.78rem;color:var(--ink-faint);font-weight:400;}
+.price-card.featured .price-period{color:rgba(247,243,234,0.65);}
+.price-scope{font-size:.86rem;color:var(--ink-soft);margin-top:14px;line-height:1.7;flex-grow:1;}
+.price-card.featured .price-scope{color:rgba(247,243,234,0.9);}
+.price-feats{list-style:none;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:9px;}
+.price-card.featured .price-feats{border-top-color:rgba(247,243,234,0.22);}
+.price-feats li{font-size:.82rem;color:var(--ink-soft);padding-left:16px;position:relative;}
+.price-card.featured .price-feats li{color:rgba(247,243,234,0.9);}
+.price-feats li::before{content:'—';position:absolute;left:0;color:var(--forest-deep);}
+.price-card.featured .price-feats li::before{color:var(--paper);opacity:.6;}
+.price-note{font-size:.85rem;color:var(--ink-faint);margin-top:26px;max-width:700px;}
+@media (max-width:860px){.price-grid{grid-template-columns:1fr;}}
+
 /* BACKGROUND / BD */
 .background{background:var(--paper);}
 .bg-grid{display:grid;grid-template-columns:1.7fr 0.55fr;gap:60px;align-items:start;}
@@ -546,7 +568,43 @@ footer a:hover{color:var(--forest-deep);}
     <div class="think-card reveal"><div class="think-num">03 /</div><h4>D2C Brand Launches</h4><p>Positioning, pricing architecture, reverse-COGS modelling, and the unglamorous unit-economics work that decides whether a launch is real or just a good week.</p></div>
     <div class="think-card reveal"><div class="think-num">04 /</div><h4>Founder Communities &amp; Networks</h4><p>What HUNGRYBLR taught me about the difference between a service business and a membership model — and how to design tiers people actually want to renew.</p></div>
   </div>
-  <div class="hero-actions reveal" style="margin-top:48px;">
+  <div class="price-grid reveal" style="margin-top:64px;">
+    <div class="price-card">
+      <div class="price-name">One-Off Call</div>
+      <div class="price-amount">₹9,999</div>
+      <div class="price-period">per 60-min session</div>
+      <p class="price-scope">A single focused call on one problem — a vendor clause, a pricing decision, an ops bottleneck. Good for a second opinion before you commit.</p>
+      <ul class="price-feats">
+        <li>60 minutes, video or call</li>
+        <li>Notes sent after the session</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="price-tag-note">Most booked</div>
+      <div class="price-name">The Sprint</div>
+      <div class="price-amount">₹26,999</div>
+      <div class="price-period">3 sessions over 3 weeks</div>
+      <p class="price-scope">For one real problem that needs a proper look — a launch, a vendor renegotiation, a repricing model. Structured across three working sessions with homework in between.</p>
+      <ul class="price-feats">
+        <li>3× 60-min sessions</li>
+        <li>Async check-ins between calls</li>
+        <li>One-page action plan at the end</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Monthly Retainer</div>
+      <div class="price-amount">₹31,999</div>
+      <div class="price-period">per month</div>
+      <p class="price-scope">Ongoing advisory for founders who want a standing sounding board — through a launch, a hiring stretch, or a rough quarter.</p>
+      <ul class="price-feats">
+        <li>4 sessions a month</li>
+        <li>WhatsApp access in between</li>
+        <li>Cancel anytime, month to month</li>
+      </ul>
+    </div>
+  </div>
+  <p class="price-note reveal">Larger or longer engagements are scoped individually — get in touch with what you're solving for and I'll tell you honestly whether it's a call or a project.</p>
+  <div class="hero-actions reveal" style="margin-top:40px;">
     <a href="#contact" class="btn-primary"><span>Book a Consultation →</span></a>
   </div>
 </section>

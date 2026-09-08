@@ -3,15 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Revanth Dinesh — Founder, Scoopful & HUNGRYBLR</title>
-<meta name="description" content="Revanth Dinesh — Founder of Scoopful and HUNGRYBLR. The real ledger: launches, losses, pivots, and what got built from each one.">
+<title>Revanth Dinesh — Founder, Scoopful & HUNGRYBLR | Bengaluru</title>
+<meta name="description" content="Revanth Dinesh — Founder of Scoopful (D2C ice cream) and HUNGRYBLR (F&B founder community). The real ledger: launches, losses, pivots, and what got built from each one. Based in Bengaluru.">
+<meta name="keywords" content="Revanth Dinesh, Scoopful, HUNGRYBLR, F&B founder, Bengaluru, ice cream brand, food entrepreneur, founder community">
+<meta name="author" content="Revanth Dinesh">
+<link rel="canonical" href="https://revanthdinesh.info/">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="og-image.jpg">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://revanthdinesh.info/">
+<meta property="og:title" content="Revanth Dinesh — Founder, Scoopful & HUNGRYBLR">
+<meta property="og:description" content="The real ledger: ₹5L in week one, a manufacturer fraud that cost ₹6L, a COGS rebuild, and the systems built from each lesson. Bengaluru founder.">
+<meta property="og:image" content="https://revanthdinesh.info/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Revanth Dinesh">
+<meta property="og:locale" content="en_IN">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Revanth Dinesh — Founder, Scoopful & HUNGRYBLR">
+<meta name="twitter:description" content="The real ledger: ₹5L in week one, a manufacturer fraud, a COGS rebuild, and the systems built from each lesson.">
+<meta name="twitter:image" content="https://revanthdinesh.info/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
   --paper:#F7F3EA; --paper-soft:#FCFAF5; --paper-deep:#EFE9DB;
-  --ink:#211D17; --ink-soft:#5C5547; --ink-faint:#8A8270;
+  --ink:#211D17; --ink-soft:#5C5547; --ink-faint:#6E6456;
   --line:rgba(33,29,23,0.14); --line-strong:rgba(33,29,23,0.26);
   --forest:#2B4A37; --forest-deep:#1C3326; --forest-tint:rgba(43,74,55,0.08);
   --stamp:#8A2F1F; --stamp-tint:rgba(138,47,31,0.08);
@@ -144,28 +169,6 @@ blockquote.pull cite{display:block;font-family:'IBM Plex Mono',monospace;font-st
 .think-card p{font-size:.88rem;color:var(--ink-soft);line-height:1.8;}
 .think-card strong{color:var(--ink);font-weight:600;}
 
-/* PRICING */
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:54px;}
-.price-card{padding:36px 28px;background:var(--paper-soft);border:1px solid var(--line);border-radius:2px;position:relative;display:flex;flex-direction:column;}
-.price-card.featured{background:var(--forest);border-color:var(--forest);color:var(--paper);}
-.price-tag-note{position:absolute;top:-11px;right:24px;background:var(--stamp);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:1px;}
-.price-name{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--forest-deep);margin-bottom:16px;}
-.price-card.featured .price-name{color:var(--paper);opacity:.75;}
-.price-amount{font-family:'Fraunces',serif;font-weight:600;font-size:2.1rem;color:var(--ink);line-height:1;}
-.price-card.featured .price-amount{color:var(--paper);}
-.price-period{font-family:'IBM Plex Sans',sans-serif;font-size:.78rem;color:var(--ink-faint);font-weight:400;}
-.price-card.featured .price-period{color:rgba(247,243,234,0.65);}
-.price-scope{font-size:.86rem;color:var(--ink-soft);margin-top:14px;line-height:1.7;flex-grow:1;}
-.price-card.featured .price-scope{color:rgba(247,243,234,0.9);}
-.price-feats{list-style:none;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:9px;}
-.price-card.featured .price-feats{border-top-color:rgba(247,243,234,0.22);}
-.price-feats li{font-size:.82rem;color:var(--ink-soft);padding-left:16px;position:relative;}
-.price-card.featured .price-feats li{color:rgba(247,243,234,0.9);}
-.price-feats li::before{content:'—';position:absolute;left:0;color:var(--forest-deep);}
-.price-card.featured .price-feats li::before{color:var(--paper);opacity:.6;}
-.price-note{font-size:.85rem;color:var(--ink-faint);margin-top:26px;max-width:700px;}
-@media (max-width:860px){.price-grid{grid-template-columns:1fr;}}
-
 /* BACKGROUND / BD */
 .background{background:var(--paper);}
 .bg-grid{display:grid;grid-template-columns:1.7fr 0.55fr;gap:60px;align-items:start;}
@@ -226,13 +229,68 @@ footer a:hover{color:var(--forest-deep);}
   .ledger-stats{flex-direction:column;}
   .lstat{border-right:none;border-bottom:1px solid var(--line);}
 }
+/* COOKIE BANNER */
+#cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:999;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 40px;font-size:.82rem;line-height:1.5;transition:transform .4s ease;}
+#cookie-banner.hidden{transform:translateY(110%);}
+#cookie-banner p{margin:0;color:#C9C2AE;}
+#cookie-banner a{color:#CDE0CF;text-underline-offset:3px;}
+.cookie-btns{display:flex;gap:10px;flex-shrink:0;}
+.cookie-btn{padding:8px 18px;border-radius:1px;font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:1px solid transparent;}
+.cookie-accept{background:var(--paper);color:var(--ink);border-color:var(--paper);}
+.cookie-decline{background:transparent;color:#C9C2AE;border-color:rgba(247,243,234,0.25);}
+@media(max-width:700px){#cookie-banner{flex-direction:column;align-items:flex-start;padding:18px 22px;}}
+
+/* CONTACT FORM */
+.contact-form{margin-top:40px;display:grid;gap:16px;max-width:560px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-field{display:flex;flex-direction:column;gap:6px;}
+.form-field label{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#C9C2AE;}
+.form-field input,.form-field textarea,.form-field select{background:rgba(247,243,234,0.06);border:1px solid rgba(247,243,234,0.2);color:var(--paper);padding:12px 14px;font-family:'IBM Plex Sans',sans-serif;font-size:.92rem;border-radius:1px;outline:none;transition:border-color .2s;width:100%;}
+.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(247,243,234,0.3);}
+.form-field input:focus,.form-field textarea:focus{border-color:rgba(247,243,234,0.5);}
+.form-field input.error,.form-field textarea.error{border-color:#EF9A9A;}
+.form-field textarea{resize:vertical;min-height:120px;}
+.err-msg{font-size:.72rem;color:#EF9A9A;display:none;margin-top:2px;}
+.err-msg.show{display:block;}
+.honeypot{display:none!important;visibility:hidden;position:absolute;left:-9999px;}
+.form-submit{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;background:var(--paper);color:var(--ink);font-weight:500;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:none;border-radius:1px;transition:all .25s;margin-top:8px;}
+.form-submit:hover{background:#CDE0CF;}
+.form-submit:disabled{opacity:.5;cursor:not-allowed;}
+.form-success{display:none;padding:18px 20px;background:rgba(43,74,55,.25);border:1px solid rgba(205,224,207,.3);border-radius:2px;color:#CDE0CF;font-size:.9rem;line-height:1.7;margin-top:16px;}
+@media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+
+/* SKIP LINK (accessibility) */
+.skip-link{position:absolute;top:-100px;left:0;padding:10px 18px;background:var(--forest-deep);color:var(--paper);font-size:.85rem;text-decoration:none;z-index:9999;}
+.skip-link:focus{top:0;}
+
+/* MOBILE NAV HAMBURGER */
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px;flex-direction:column;gap:5px;}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);transition:all .3s;}
+@media(max-width:768px){
+  .nav-toggle{display:flex;}
+  .nav-links{display:none;position:fixed;top:0;right:0;bottom:0;width:240px;background:var(--paper-soft);border-left:1px solid var(--line);flex-direction:column;gap:0;padding:80px 0 0;z-index:90;box-shadow:-4px 0 24px rgba(33,29,23,0.1);}
+  .nav-links.open{display:flex;}
+  .nav-links li{border-bottom:1px solid var(--line);}
+  .nav-links a{display:block;padding:16px 28px;font-size:.85rem;letter-spacing:.1em;}
+  .nav-links a::after{display:none;}
+  .nav-cta{margin:20px;border-radius:1px;}
+}
+
+/* EXP BULLETS */
+.exp-bullets{list-style:none;padding:0;margin-top:16px;}
+.exp-bullets li{padding:8px 0 8px 20px;position:relative;font-size:.9rem;color:var(--ink-soft);border-bottom:1px solid var(--line);line-height:1.7;}
+.exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--forest-deep);}
 </style>
 </head>
 <body>
+<a href="#home" class="skip-link">Skip to main content</a>
 
 <nav id="nav">
-  <a href="#" class="nav-logo">Revanth Dinesh</a>
-  <ul class="nav-links">
+  <a href="/" class="nav-logo">Revanth Dinesh</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
     <li><a href="#origin">Origin</a></li>
     <li><a href="#ventures">Ventures</a></li>
     <li><a href="#thinking">Thinking</a></li>
@@ -248,7 +306,6 @@ footer a:hover{color:var(--forest-deep);}
   <p class="hero-tagline">I founded <strong>Scoopful</strong> and I'm building <strong>HUNGRYBLR</strong> — and what follows is the actual record. Launches and crashes. Profit and fraud. What I got right, what cost me ₹6 lakh to learn, and the systems built from each lesson.</p>
   <div class="ledger-row reveal">
     <div class="ledger-cell"><div class="ledger-val">₹5L</div><div class="ledger-label">Week 1 Revenue</div></div>
-    <div class="ledger-cell"><div class="ledger-val">4.8 ★</div><div class="ledger-label">Google · 200+ Reviews</div></div>
     <div class="ledger-cell"><div class="ledger-val">2</div><div class="ledger-label">Active Ventures</div></div>
     <div class="ledger-cell"><div class="ledger-val">20+</div><div class="ledger-label">SKUs Managed</div></div>
     <div class="ledger-cell"><div class="ledger-val">3 Yrs</div><div class="ledger-label">Built & Operated</div></div>
@@ -300,7 +357,7 @@ footer a:hover{color:var(--forest-deep);}
   <p class="section-intro reveal">One has three years of real numbers, real losses, and real systems behind it. The other is being built right now, the same way — by going in deliberately, learning the hard parts early, and documenting what works.</p>
 
   <div class="venture-head"><span class="tab">Venture 01</span><h3>Scoopful — D2C Ice Cream Brand</h3><a href="https://scoopful.in" target="_blank" class="venture-link">Visit scoopful.in ↗</a></div>
-  <div class="venture-lede reveal">Premium D2C ice cream. Built from scratch. Every SKU, every flavour, every operation — owned end to end. Founded in Bengaluru, launched 2 March 2025. Eight chapters below — unfiltered.</div>
+  <div class="venture-lede reveal">Premium D2C ice cream. Built from scratch. Every SKU, every flavour, every operation — owned end to end. Founded in Bengaluru, launched 2 March 2025. Six chapters below — unfiltered.</div>
 
   <div class="video-pair reveal">
     <div class="photo-frame" id="video-scoopful-1">
@@ -398,35 +455,10 @@ footer a:hover{color:var(--forest-deep);}
   </div>
 
   <div class="chapter reveal">
-    <div class="chapter-num">06<span>The Partnership</span></div>
+    <div class="chapter-num">06<span>Right Now</span></div>
     <div class="chapter-body">
-      <h4 class="chapter-title">1966 — The Mumbai Cafe. Two Outlets Live, and Counting.</h4>
-      <p>For most of Scoopful's life, reaching a customer meant that customer coming to find us. The partnership with <strong>1966 — The Mumbai Cafe</strong> changed that. Scoopful is now served inside their cafés, and the first two are open: <em>Sahakar Nagar and Sarjapur.</em></p>
-      <p>The arrangement is simple, and I think that's exactly why it works. 1966 has the rooms people already want to sit in — the locations, the footfall, and the hospitality they've spent years building a name on. We bring the dessert: the product, the freezer, the menu, and the training that goes with it. <strong>Neither of us had to become something we aren't.</strong></p>
-      <p>For 1966, it means a full dessert menu without having to build one — no recipe development, no capital locked up in equipment, no stock sitting on their books. Dessert is often the last thing a café gets around to and the first thing a guest remembers. They get that without taking attention away from what they already do well.</p>
-      <p>For us, it means being in front of people who are already seated and already in a good mood — a far better moment to meet someone than an ad is. And every new café is a new neighbourhood reached without the weight of opening a shop of our own in it.</p>
-      <p>Two outlets are open today. From here, the plan is <strong>a new outlet roughly every fifteen days</strong>, working outward across Bengaluru — Indiranagar from 10 September 2026 and Koramangala from 24 September 2026, with more neighbourhoods after that. What makes that pace possible isn't ambition. It's that we agreed the shape of the thing once, properly, so <em>each new location is a decision rather than a negotiation.</em></p>
-      <p>I'd rather say this part plainly than leave it out: this only works because the people on the other side of it have been straightforward to deal with. A partnership is a set of promises you keep when keeping them is inconvenient. So far, both sides have.</p>
-      <div class="ledger-stats">
-        <div class="lstat"><div class="lstat-val gain">2</div><div class="lstat-label">Outlets Live</div></div>
-        <div class="lstat"><div class="lstat-val neutral">~15 Days</div><div class="lstat-label">New Outlet Cadence</div></div>
-        <div class="lstat"><div class="lstat-val gain">4.8 ★</div><div class="lstat-label">200+ Google Reviews</div></div>
-      </div>
-      <div class="lesson-box"><div class="lesson-label">What It Changed</div><p>Distribution doesn't have to mean real estate. After three years of assuming reach had to be built brick by brick, the fastest way to get in front of more people turned out to be <strong>a partner who already had them in the room</strong> — and a partner who genuinely gains something from your presence stays a partner.</p></div>
-      <div class="chip-row" style="margin-top:20px;">
-        <a href="https://maps.app.goo.gl/Y1kCEeNxEKq9Fuwf6" target="_blank" rel="noopener" class="chip" style="text-decoration:none;">📍 Sahakar Nagar — Open now ↗</a>
-        <a href="https://maps.app.goo.gl/oybdThoEJsd9X21X8" target="_blank" rel="noopener" class="chip" style="text-decoration:none;">📍 Sarjapur — Open now ↗</a>
-        <span class="chip">Indiranagar — from 10 Sep 2026</span>
-        <span class="chip">Koramangala — from 24 Sep 2026</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="chapter reveal">
-    <div class="chapter-num">07<span>Right Now</span></div>
-    <div class="chapter-body">
-      <h4 class="chapter-title">Still Building. What Comes After the Ice Cream.</h4>
-      <p>Scoopful is at an inflection point. After three years of building, losing, rebuilding, and iterating, the café partnership above has moved from a proposal deck into two live outlets — and it's designed as a template to repeat with more café and retail partners. Alongside it sits a longer FMCG blueprint: <strong>a small family of new dessert brands currently in development</strong>, sitting apart from the ice cream and aimed at the premium and gifting end of the shelf. They're not ready to be named yet, and I'd rather announce them when they're real than when they're an idea.</p>
+      <h4 class="chapter-title">Still Building. The Café Partnership Model.</h4>
+      <p>Scoopful is currently at an inflection point. After three years of building, losing, rebuilding, and iterating, I'm executing a <strong>café partnership model</strong> — a structured revenue-share arrangement with full cash flow modelling and proposal decks already in motion — as a template I plan to replicate with more café and retail partners, alongside a 10-year FMCG expansion blueprint that includes a new sub-brand and a gifting collection.</p>
       <p>I say this openly because I believe transparency about where a business actually stands is more valuable than a polished story. <em>What Scoopful gave me is not a tidy success narrative — it's something more valuable.</em> It gave me three years of managing every single function of a real business under real constraints, making real decisions with real money at stake.</p>
       <p>Most operations professionals have theoretical frameworks. <strong>I have scar tissue.</strong> I know what a manufacturer fraud recovery looks like. I know what a cold storage crisis feels like at 2 AM. I know how to rebuild a COGS structure under pressure. I know what happens when you expand too fast and how to correct it. That specific kind of knowledge cannot be taught in a course or learned from a case study.</p>
       <blockquote class="pull">"The brand has demonstrated enough resilience and market validation to prove it is more than just an ice cream shop. The next phase is turning that foundation into something that can grow without requiring me to personally drive every decision."</blockquote>
@@ -439,7 +471,7 @@ footer a:hover{color:var(--forest-deep);}
   </div>
 
   <div class="chapter reveal">
-    <div class="chapter-num">08<span>ScoopfulCares</span></div>
+    <div class="chapter-num">07<span>ScoopfulCares</span></div>
     <div class="chapter-body">
       <h4 class="chapter-title">10,000+ Free Scoops. Not a Marketing Line.</h4>
       <p>ScoopfulCares isn't a CSR slide added for optics — it runs through the same network I've volunteered with for eight years: <strong>Robin Hood Army</strong>. Free scoops go out through RHA's existing distribution to underprivileged communities, which means the initiative had real infrastructure behind it from day one instead of being built from scratch.</p>
@@ -505,11 +537,11 @@ footer a:hover{color:var(--forest-deep);}
     </div>
     <div class="reveal">
       <div class="photo-frame" id="photo-bd-1" style="margin-bottom:20px;">
-        <img src="images/abc-training-placement.jpg" alt="At the Training and Placement department">
+        <picture><source srcset="images/abc-training-placement.webp" type="image/webp"><img src="images/abc-training-placement.jpg" alt="At the Training and Placement department" loading="lazy" decoding="async"></picture>
         <div class="photo-cap">At the Training &amp; Placement dept, BIT</div>
       </div>
       <div class="photo-frame" id="photo-bd-2">
-        <img src="images/abc-team.jpg" alt="With the ABC Technology team">
+        <picture><source srcset="images/abc-team.webp" type="image/webp"><img src="images/abc-team.jpg" alt="With the ABC Technology team" loading="lazy" decoding="async"></picture>
         <div class="photo-cap">With the ABC Technology team</div>
       </div>
     </div>
@@ -524,11 +556,11 @@ footer a:hover{color:var(--forest-deep);}
     </div>
     <div class="reveal">
       <div class="photo-frame" id="photo-ikea-1" style="margin-bottom:20px;">
-        <img src="images/ikea-floor.jpg" alt="On the IKEA floor">
+        <picture><source srcset="images/ikea-floor.webp" type="image/webp"><img src="images/ikea-floor.jpg" alt="On the IKEA floor" loading="lazy" decoding="async"></picture>
         <div class="photo-cap">On the floor, IKEA Bengaluru</div>
       </div>
       <div class="photo-frame" id="photo-ikea-2">
-        <img src="images/ikea-quote.jpg" alt="The Testament of a Furniture Dealer, IKEA">
+        <picture><source srcset="images/ikea-quote.webp" type="image/webp"><img src="images/ikea-quote.jpg" alt="The Testament of a Furniture Dealer, IKEA" loading="lazy" decoding="async"></picture>
         <div class="photo-cap">The Testament of a Furniture Dealer</div>
       </div>
     </div>
@@ -546,11 +578,11 @@ footer a:hover{color:var(--forest-deep);}
     </div>
     <div class="reveal">
       <div class="photo-frame" id="photo-rha-1" style="margin-bottom:20px;">
-        <img src="images/rha-distribution.jpg" alt="Robin Hood Army distribution drive">
+        <picture><source srcset="images/rha-distribution.webp" type="image/webp"><img src="images/rha-distribution.jpg" alt="Robin Hood Army distribution drive" loading="lazy" decoding="async"></picture>
         <div class="photo-cap">RHA distribution drive, Bengaluru</div>
       </div>
       <div class="photo-frame" id="photo-rha-2">
-        <img src="images/rha-team.jpg" alt="Robin Hood Army Bangalore team">
+        <picture><source srcset="images/rha-team.webp" type="image/webp"><img src="images/rha-team.jpg" alt="Robin Hood Army Bangalore team" loading="lazy" decoding="async"></picture>
         <div class="photo-cap">With the RHA Bangalore team</div>
       </div>
     </div>
@@ -568,43 +600,7 @@ footer a:hover{color:var(--forest-deep);}
     <div class="think-card reveal"><div class="think-num">03 /</div><h4>D2C Brand Launches</h4><p>Positioning, pricing architecture, reverse-COGS modelling, and the unglamorous unit-economics work that decides whether a launch is real or just a good week.</p></div>
     <div class="think-card reveal"><div class="think-num">04 /</div><h4>Founder Communities &amp; Networks</h4><p>What HUNGRYBLR taught me about the difference between a service business and a membership model — and how to design tiers people actually want to renew.</p></div>
   </div>
-  <div class="price-grid reveal" style="margin-top:64px;">
-    <div class="price-card">
-      <div class="price-name">One-Off Call</div>
-      <div class="price-amount">₹9,999</div>
-      <div class="price-period">per 60-min session</div>
-      <p class="price-scope">A single focused call on one problem — a vendor clause, a pricing decision, an ops bottleneck. Good for a second opinion before you commit.</p>
-      <ul class="price-feats">
-        <li>60 minutes, video or call</li>
-        <li>Notes sent after the session</li>
-      </ul>
-    </div>
-    <div class="price-card featured">
-      <div class="price-tag-note">Most booked</div>
-      <div class="price-name">The Sprint</div>
-      <div class="price-amount">₹26,999</div>
-      <div class="price-period">3 sessions over 3 weeks</div>
-      <p class="price-scope">For one real problem that needs a proper look — a launch, a vendor renegotiation, a repricing model. Structured across three working sessions with homework in between.</p>
-      <ul class="price-feats">
-        <li>3× 60-min sessions</li>
-        <li>Async check-ins between calls</li>
-        <li>One-page action plan at the end</li>
-      </ul>
-    </div>
-    <div class="price-card">
-      <div class="price-name">Monthly Retainer</div>
-      <div class="price-amount">₹31,999</div>
-      <div class="price-period">per month</div>
-      <p class="price-scope">Ongoing advisory for founders who want a standing sounding board — through a launch, a hiring stretch, or a rough quarter.</p>
-      <ul class="price-feats">
-        <li>4 sessions a month</li>
-        <li>WhatsApp access in between</li>
-        <li>Cancel anytime, month to month</li>
-      </ul>
-    </div>
-  </div>
-  <p class="price-note reveal">Larger or longer engagements are scoped individually — get in touch with what you're solving for and I'll tell you honestly whether it's a call or a project.</p>
-  <div class="hero-actions reveal" style="margin-top:40px;">
+  <div class="hero-actions reveal" style="margin-top:48px;">
     <a href="#contact" class="btn-primary"><span>Book a Consultation →</span></a>
   </div>
 </section>
@@ -615,52 +611,218 @@ footer a:hover{color:var(--forest-deep);}
   <h2 class="contact-title reveal">Open to <em>partnerships,</em><br>not pitches.</h2>
   <p class="contact-sub reveal">Brand partnerships · HUNGRYBLR membership · vendor &amp; channel tie-ups · business development · advisory and collaboration — based in Bengaluru, open to conversations anywhere.</p>
   <div class="contact-actions reveal">
-    <a href="mailto:scoopsnswirlsicecream@gmail.com" class="btn-primary"><span>Send a Message →</span></a>
-    <a href="https://wa.me/919019414130?text=Hi%20Revanth%20%E2%80%94%20I%20found%20you%20through%20your%20site." target="_blank" rel="noopener" class="btn-outline">WhatsApp ↗</a>
-    <a href="https://www.linkedin.com/in/rd24" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    <a href="mailto:revanthwork2021@gmail.com" class="btn-primary"><span>Email Directly →</span></a>
+    <a href="https://www.linkedin.com/in/rd24" target="_blank" rel="noopener noreferrer" class="btn-outline">LinkedIn ↗</a>
   </div>
+
+  <form class="contact-form reveal" id="contactForm" novalidate>
+    <!-- Honeypot spam trap -->
+    <div class="honeypot" aria-hidden="true">
+      <label for="website">Leave this blank</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="cf-name">Your Name *</label>
+        <input type="text" id="cf-name" name="name" placeholder="Priya Sharma" autocomplete="name" required>
+        <span class="err-msg" id="err-name">Please enter your name.</span>
+      </div>
+      <div class="form-field">
+        <label for="cf-email">Email Address *</label>
+        <input type="email" id="cf-email" name="email" placeholder="priya@company.com" autocomplete="email" required>
+        <span class="err-msg" id="err-email">Please enter a valid email.</span>
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="cf-topic">What's this about? *</label>
+      <select id="cf-topic" name="topic" required style="background:rgba(247,243,234,0.06);border:1px solid rgba(247,243,234,0.2);color:var(--paper);padding:12px 14px;font-family:'IBM Plex Sans',sans-serif;font-size:.92rem;border-radius:1px;outline:none;">
+        <option value="" disabled selected style="color:#666;">Select a topic</option>
+        <option value="partnership">Brand Partnership / Distribution</option>
+        <option value="hungryblr">HUNGRYBLR Membership</option>
+        <option value="consulting">Consulting / Advisory</option>
+        <option value="collaboration">Collaboration</option>
+        <option value="other">Something else</option>
+      </select>
+      <span class="err-msg" id="err-topic">Please select a topic.</span>
+    </div>
+    <div class="form-field">
+      <label for="cf-message">Message *</label>
+      <textarea id="cf-message" name="message" placeholder="Tell me what you're thinking…" required minlength="20"></textarea>
+      <span class="err-msg" id="err-message">Please write at least 20 characters.</span>
+    </div>
+    <button type="submit" class="form-submit" id="formSubmit">Send Message →</button>
+    <div class="form-success" id="formSuccess">
+      Message received. I'll get back to you within a day or two — usually sooner.
+    </div>
+  </form>
   <div class="contact-links reveal">
-    <a href="mailto:scoopsnswirlsicecream@gmail.com" class="contact-link"><span class="icon">✉</span> scoopsnswirlsicecream@gmail.com</a>
-    <a href="tel:+919019414130" class="contact-link"><span class="icon">☏</span> +91 90194 14130</a>
-    <a href="https://wa.me/919019414130" target="_blank" rel="noopener" class="contact-link"><span class="icon">◎</span> WhatsApp</a>
+    <a href="mailto:revanthwork2021@gmail.com" class="contact-link"><span class="icon">✉</span> revanthwork2021@gmail.com</a>
+    <a href="tel:9741947132" class="contact-link"><span class="icon">☏</span> +91 97419 47132</a>
     <a href="https://www.linkedin.com/in/rd24" target="_blank" class="contact-link"><span class="icon">in</span> linkedin.com/in/rd24</a>
-    <a href="https://www.instagram.com/rev_an_th_/" target="_blank" rel="noopener" class="contact-link"><span class="icon">◧</span> @rev_an_th_</a>
-  </div>
-  <div class="contact-links reveal" style="margin-top:22px;padding-top:22px;">
-    <a href="https://scoopful.in" target="_blank" rel="noopener" class="contact-link"><span class="icon">↗</span> scoopful.in</a>
-    <a href="https://hungryblr.in" target="_blank" rel="noopener" class="contact-link"><span class="icon">↗</span> hungryblr.in</a>
-    <a href="https://www.instagram.com/scoopfulicecream/" target="_blank" rel="noopener" class="contact-link"><span class="icon">◧</span> @scoopfulicecream</a>
   </div>
 </section>
 
 <footer>
   <div>© 2026 Revanth Dinesh · Bengaluru, India</div>
-  <div style="display:flex;gap:24px;flex-wrap:wrap;"><a href="https://www.linkedin.com/in/rd24">LinkedIn</a><a href="https://www.instagram.com/rev_an_th_/">Instagram</a><a href="/business">Card</a><span>revanthdinesh.info</span></div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;">
+    <a href="https://www.linkedin.com/in/rd24" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+    <a href="https://scoopful.in" rel="noopener noreferrer" target="_blank">scoopful.in</a>
+    <a href="https://hungryblr.in" rel="noopener noreferrer" target="_blank">hungryblr.in</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+  </div>
 </footer>
 
 
 <script>
+// ── NAV SCROLL ──────────────────────────────────────
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
 
+// ── HAMBURGER MENU ──────────────────────────────────
+const toggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+});
+// Close on link click (mobile)
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  });
+});
+// Close on outside click
+document.addEventListener('click', e => {
+  if (!nav.contains(e.target)) { navLinks.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+});
+
+// ── MARQUEE ──────────────────────────────────────────
 const terms = ['Founder','Operator','Supply Chain','P&L Owner','Category Manager','Business Development','Systems Builder','Commercial Growth','Cold-Chain Ops','Community Building'];
 const track = document.getElementById('marqueeTrack');
 track.innerHTML = [...terms,...terms].map(t=>`<span class="marquee-item"><span>✦</span>${t}</span>`).join('');
 
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach((e,i)=>{
-    if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('in'), (e.target.dataset.delay||0)); io.unobserve(e.target); }
+// ── SCROLL REVEALS ───────────────────────────────────
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), (e.target.dataset.delay || 0)); io.unobserve(e.target); }
   });
-},{threshold:.12});
-function observeReveals(){ document.querySelectorAll('.reveal:not(.in)').forEach((el,i)=>{ el.dataset.delay=(i%4)*70; io.observe(el); }); }
+}, { threshold: .12 });
+function observeReveals() { document.querySelectorAll('.reveal:not(.in)').forEach((el, i) => { el.dataset.delay = (i % 4) * 70; io.observe(el); }); }
 observeReveals();
 
-document.addEventListener('click', (e)=>{
+// ── SMOOTH SCROLL ────────────────────────────────────
+document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]');
-  if(!a) return;
+  if (!a) return;
   const t = document.querySelector(a.getAttribute('href'));
-  if(t){ e.preventDefault(); window.scrollTo({top:t.offsetTop-70,behavior:'smooth'}); }
+  if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 70, behavior: 'smooth' }); }
 });
+
+// ── COOKIE CONSENT ────────────────────────────────────
+(function() {
+  if (localStorage.getItem('cookie_consent')) return;
+  const banner = document.createElement('div');
+  banner.id = 'cookie-banner';
+  banner.setAttribute('role', 'region');
+  banner.setAttribute('aria-label', 'Cookie consent');
+  banner.innerHTML = `
+    <p>This site uses a single cookie to remember your preferences. No advertising or tracking without your consent. <a href="/privacy.html">Privacy Policy</a></p>
+    <div class="cookie-btns">
+      <button class="cookie-btn cookie-accept" id="cookieAccept">Accept</button>
+      <button class="cookie-btn cookie-decline" id="cookieDecline">Decline</button>
+    </div>`;
+  document.body.appendChild(banner);
+  function dismiss(val) {
+    localStorage.setItem('cookie_consent', val);
+    banner.classList.add('hidden');
+    setTimeout(() => banner.remove(), 500);
+    if (val === 'accepted' && typeof gtag !== 'undefined') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  }
+  document.getElementById('cookieAccept').onclick = () => dismiss('accepted');
+  document.getElementById('cookieDecline').onclick = () => dismiss('declined');
+})();
+
+// ── CONTACT FORM VALIDATION ──────────────────────────
+const form = document.getElementById('contactForm');
+if (form) {
+  const fields = {
+    name: { el: document.getElementById('cf-name'), err: document.getElementById('err-name'), validate: v => v.trim().length >= 2 },
+    email: { el: document.getElementById('cf-email'), err: document.getElementById('err-email'), validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+    topic: { el: document.getElementById('cf-topic'), err: document.getElementById('err-topic'), validate: v => v !== '' },
+    message: { el: document.getElementById('cf-message'), err: document.getElementById('err-message'), validate: v => v.trim().length >= 20 },
+  };
+
+  // Live validation on blur
+  Object.values(fields).forEach(({ el, err, validate }) => {
+    el.addEventListener('blur', () => {
+      const ok = validate(el.value);
+      el.classList.toggle('error', !ok);
+      err.classList.toggle('show', !ok);
+    });
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    // Honeypot check
+    if (document.getElementById('website').value) return;
+
+    // Rate limiting (client-side: 1 submission per 60s)
+    const lastSub = localStorage.getItem('last_form_sub');
+    if (lastSub && Date.now() - parseInt(lastSub) < 60000) {
+      document.getElementById('err-message').textContent = 'Please wait a moment before submitting again.';
+      document.getElementById('err-message').classList.add('show');
+      return;
+    }
+
+    let valid = true;
+    Object.values(fields).forEach(({ el, err, validate }) => {
+      const ok = validate(el.value);
+      el.classList.toggle('error', !ok);
+      err.classList.toggle('show', !ok);
+      if (!ok) valid = false;
+    });
+    if (!valid) return;
+
+    const btn = document.getElementById('formSubmit');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    // Build mailto as fallback (replace with Formspree/Netlify endpoint when live)
+    const name = fields.name.el.value.trim();
+    const email = fields.email.el.value.trim();
+    const topic = fields.topic.el.value;
+    const message = fields.message.el.value.trim();
+    const subject = encodeURIComponent(`[revanthdinesh.info] ${topic} — from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`);
+    const mailtoURL = `mailto:revanthwork2021@gmail.com?subject=${subject}&body=${body}`;
+
+    localStorage.setItem('last_form_sub', Date.now());
+    window.location.href = mailtoURL;
+
+    setTimeout(() => {
+      document.getElementById('formSuccess').style.display = 'block';
+      form.reset();
+      btn.disabled = false;
+      btn.textContent = 'Send Message →';
+    }, 800);
+  });
+}
+
+// ── ANALYTICS (Google Analytics 4 — replace GA_MEASUREMENT_ID) ──
+// Uncomment and replace GA_MEASUREMENT_ID once you have your tracking ID:
+// window.dataLayer = window.dataLayer || [];
+// function gtag(){dataLayer.push(arguments);}
+// gtag('js', new Date());
+// gtag('consent', 'default', { analytics_storage: 'denied' }); // GDPR: default denied
+// const gaScript = document.createElement('script');
+// gaScript.async = true;
+// gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID';
+// document.head.appendChild(gaScript);
+// gtag('config', 'GA_MEASUREMENT_ID', { anonymize_ip: true });
 </script>
 </body>
 </html>

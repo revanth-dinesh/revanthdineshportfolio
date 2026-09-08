@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#F7F3EA" rx="4"/>
+  <rect x="0" y="0" width="5" height="32" fill="#2B4A37" rx="2"/>
+  <text x="10" y="23" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#211D17">RD</text>
+</svg>

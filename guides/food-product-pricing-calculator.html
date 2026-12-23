@@ -29,19 +29,21 @@
 <label for="price">Selling price, including GST (₹)<input id="price" type="number" inputmode="decimal" min="0" value="100"></label>
 <label for="gst">GST rate (%)<input id="gst" type="number" inputmode="decimal" min="0" value="5"></label>
 <label for="com">Platform or partner commission (% of price before GST)<input id="com" type="number" inputmode="decimal" min="0" value="25"></label>
+<label for="cgst">GST charged on that commission (%). Enter 0 if you can claim it back<input id="cgst" type="number" inputmode="decimal" min="0" value="18"></label>
 <label for="mar">Gross margin you want to keep (% of price before GST)<input id="mar" type="number" inputmode="decimal" min="0" value="45"></label>
 </div>
 <div aria-live="polite">
 <p>The most your product can cost</p>
-<p class="big" id="cogs">₹28.57</p>
-<dl><dt>Price before GST</dt><dd id="net">₹95.24</dd><dt>Commission</dt><dd id="fee">₹23.81</dd><dt>Your margin</dt><dd id="keep">₹42.86</dd></dl>
+<p class="big" id="cogs">₹24.29</p>
+<dl><dt>Price before GST</dt><dd id="net">₹95.24</dd><dt>Commission and its GST</dt><dd id="fee">₹28.10</dd><dt>Your margin</dt><dd id="keep">₹42.86</dd></dl>
 <p id="note" style="margin-top:14px;font-size:.98rem">Cost here means ingredients, packaging and making it. Rent, salaries and marketing come out of your margin.</p>
 </div>
 </div>
 <div class="text">
 <p>The numbers filled in are only an example. Use your own GST rate and the commission in your own contract.</p>
+<p>Delivery apps add 18% GST to their commission. Restaurants charging 5% GST generally cannot claim that back, so it is a real cost: a 25% commission takes 29.5%. If you can claim it back, enter 0. Check with your accountant. For your own counter, set the commission to 0.</p>
 <h2>The formula</h2>
-<p><strong>Maximum cost = price before GST × (1 − commission % − margin %)</strong></p>
+<p><strong>Maximum cost = price before GST × (1 − commission % × (1 + GST on commission) − margin %)</strong></p>
 <p>Price before GST is the selling price divided by (1 + GST rate). If the answer is lower than what your product costs today, you have three choices: change the product, change the channel, or change the price. Hoping for volume is not a fourth one.</p>
 <h2>How this worked at Scoopful</h2>
 <p>Our first product sold at ₹149 and cost ₹45 to make. The margin looked healthy, but ice cream is an impulse buy and ₹149 made people stop and think. So I picked ₹89 first and spent 90 days getting the cost to fit: new ingredient sourcing, a changed process and reworked packaging. Cost came down to ₹18.</p>
@@ -62,7 +64,7 @@
 const $=id=>document.getElementById(id), rs=n=>(n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const base=$('note').textContent;
 function calc(){
-  const [p,g,c,m]=['price','gst','com','mar'].map(i=>Math.max(0,parseFloat($(i).value)||0));
+  const [p,g,k,t,m]=['price','gst','com','cgst','mar'].map(i=>Math.max(0,parseFloat($(i).value)||0)), c=k*(1+t/100);
   const net=p/(1+g/100), max=net*(1-(c+m)/100);
   $('net').textContent=rs(net); $('fee').textContent=rs(net*c/100); $('keep').textContent=rs(net*m/100);
   $('cogs').textContent=rs(max); $('cogs').classList.toggle('bad',max<=0);

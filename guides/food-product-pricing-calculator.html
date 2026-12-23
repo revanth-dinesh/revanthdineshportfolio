@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Product Pricing Calculator (Reverse COGS) | Revanth Dinesh</title>
+<meta name="description" content="Free food product pricing calculator for India. Start from the selling price, take out GST, commission and margin, and find the most your product can cost.">
+<link rel="canonical" href="https://revanthdinesh.info/guides/food-product-pricing-calculator.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://revanthdinesh.info/guides/food-product-pricing-calculator.html">
+<meta property="og:title" content="Food Product Pricing Calculator (Reverse COGS) | Revanth Dinesh">
+<meta property="og:description" content="Free food product pricing calculator for India. Start from the selling price, take out GST, commission and margin, and find the most your product can cost.">
+<meta property="og:image" content="https://revanthdinesh.info/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../page.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Price first, then cost: a calculator for food products", "description": "Free food product pricing calculator for India. Start from the selling price, take out GST, commission and margin, and find the most your product can cost.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://revanthdinesh.info/og-image.jpg", "mainEntityOfPage": "https://revanthdinesh.info/guides/food-product-pricing-calculator.html", "author": {"@type": "Person", "@id": "https://revanthdinesh.info/#person", "name": "Revanth Dinesh", "url": "https://revanthdinesh.info/"}}</script>
+</head>
+<body>
+<header class="top"><a class="name" href="../index.html">Revanth Dinesh</a><nav aria-label="Main"><a href="../automation.html">Automation</a><a href="../guides/food-product-pricing-calculator.html">Pricing calculator</a><a href="../consulting.html">Consulting</a></nav></header>
+<div class="head"><h1>Price first, then cost: a calculator for food products</h1><p><span>Most founders add up their costs and then pick a price. I did that too, and had to redo it. Start from the price people will pay and work back to what the product is allowed to cost.</span></p><p class="by">By Revanth Dinesh, founder of Scoopful. 23 December 2026.</p></div>
+<main>
+
+<div class="calc">
+<div>
+<label for="price">Selling price, including GST (₹)<input id="price" type="number" inputmode="decimal" min="0" value="100"></label>
+<label for="gst">GST rate (%)<input id="gst" type="number" inputmode="decimal" min="0" value="5"></label>
+<label for="com">Platform or partner commission (% of price before GST)<input id="com" type="number" inputmode="decimal" min="0" value="25"></label>
+<label for="mar">Gross margin you want to keep (% of price before GST)<input id="mar" type="number" inputmode="decimal" min="0" value="45"></label>
+</div>
+<div aria-live="polite">
+<p>The most your product can cost</p>
+<p class="big" id="cogs">₹28.57</p>
+<dl><dt>Price before GST</dt><dd id="net">₹95.24</dd><dt>Commission</dt><dd id="fee">₹23.81</dd><dt>Your margin</dt><dd id="keep">₹42.86</dd></dl>
+<p id="note" style="margin-top:14px;font-size:.98rem">Cost here means ingredients, packaging and making it. Rent, salaries and marketing come out of your margin.</p>
+</div>
+</div>
+<div class="text">
+<p>The numbers filled in are only an example. Use your own GST rate and the commission in your own contract.</p>
+<h2>The formula</h2>
+<p><strong>Maximum cost = price before GST × (1 − commission % − margin %)</strong></p>
+<p>Price before GST is the selling price divided by (1 + GST rate). If the answer is lower than what your product costs today, you have three choices: change the product, change the channel, or change the price. Hoping for volume is not a fourth one.</p>
+<h2>How this worked at Scoopful</h2>
+<p>Our first product sold at ₹149 and cost ₹45 to make. The margin looked healthy, but ice cream is an impulse buy and ₹149 made people stop and think. So I picked ₹89 first and spent 90 days getting the cost to fit: new ingredient sourcing, a changed process and reworked packaging. Cost came down to ₹18.</p>
+<div class="scroll"><table><thead><tr><th></th><th class="n">Before</th><th class="n">After</th></tr></thead><tbody>
+<tr><td>Selling price</td><td class="n">₹149</td><td class="n">₹89</td></tr>
+<tr><td>Cost to make</td><td class="n">₹45</td><td class="n">₹18</td></tr>
+<tr><td>Cost as a share of price</td><td class="n">30%</td><td class="n">20%</td></tr>
+<tr><td>Left per unit, before GST and commission</td><td class="n">₹104</td><td class="n">₹71</td></tr></tbody></table></div>
+<h2>The part people miss</h2>
+<p>Look at the last row. The percentage got better, but each unit now leaves ₹71 instead of ₹104. We had to sell about <strong>46% more units</strong> just to end up with the same money. A lower price only works if it really does bring that many more orders, so work out that number before you cut.</p>
+<p>To find yours: divide the old amount left per unit by the new one. 104 ÷ 71 = 1.46.</p>
+<h2>Check each channel separately</h2>
+<p>A price that works at your own counter can lose money on a delivery app, because commission comes out before your margin does. Discounts and ads you pay for come out too. Run the calculator once for each place you sell. I learned this after spending about ₹1 lakh a month on platform promotions while margins shrank.</p>
+<h2>Where to cut, and where not to</h2>
+<ul><li><strong>Start with sourcing and process.</strong> A better price from a supplier or less waste in production costs the customer nothing.</li><li><strong>Leave the ingredient people came for.</strong> If they buy your mango ice cream for the mango, that is the last thing to touch.</li><li><strong>Taste it blind.</strong> Put the cheaper version next to the original, with people who don't know which is which.</li></ul>
+</div>
+<script>
+const $=id=>document.getElementById(id), rs=n=>(n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const base=$('note').textContent;
+function calc(){
+  const [p,g,c,m]=['price','gst','com','mar'].map(i=>Math.max(0,parseFloat($(i).value)||0));
+  const net=p/(1+g/100), max=net*(1-(c+m)/100);
+  $('net').textContent=rs(net); $('fee').textContent=rs(net*c/100); $('keep').textContent=rs(net*m/100);
+  $('cogs').textContent=rs(max); $('cogs').classList.toggle('bad',max<=0);
+  $('note').textContent=max<=0?'Commission and margin already use up the whole price. This channel cannot work at this margin.':base;
+}
+document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('input',calc)); calc();
+</script>
+<div class="cta"><h2>Stuck between your cost and your price?</h2><p>Bring your cost sheet and we will go through it line by line on a call.</p><div class="btns"><a class="btn" href="https://wa.me/919019414130?text=Hi%20Revanth%2C%20I%20read%20your%20site%20and%20want%20to%20talk%20about%20my%20product%20pricing">Message me on WhatsApp</a><a class="btn line" href="../consulting.html">Consulting and prices</a></div></div>
+</main>
+<footer><div><span>© 2026 Revanth Dinesh, Bengaluru</span><a href="../index.html">Home</a><a href="https://scoopful.in">scoopful.in</a><a href="https://hungryblr.in">hungryblr.in</a><a href="https://www.linkedin.com/in/rd24">LinkedIn</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div></footer>
+</body>
+</html>

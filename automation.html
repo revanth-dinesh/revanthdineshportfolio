@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Automated an Ice Cream Business with AI | Revanth Dinesh</title>
+<meta name="description" content="The four AI jobs that run daily at a three-counter ice cream business in Bengaluru: sales, enquiries, operations scores and one report. Plus what broke.">
+<link rel="canonical" href="https://revanthdinesh.info/automation.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://revanthdinesh.info/automation.html">
+<meta property="og:title" content="How I Automated an Ice Cream Business with AI | Revanth Dinesh">
+<meta property="og:description" content="The four AI jobs that run daily at a three-counter ice cream business in Bengaluru: sales, enquiries, operations scores and one report. Plus what broke.">
+<meta property="og:image" content="https://revanthdinesh.info/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How I automated an ice cream business with AI", "description": "The four AI jobs that run daily at a three-counter ice cream business in Bengaluru: sales, enquiries, operations scores and one report. Plus what broke.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://revanthdinesh.info/og-image.jpg", "mainEntityOfPage": "https://revanthdinesh.info/automation.html", "author": {"@type": "Person", "@id": "https://revanthdinesh.info/#person", "name": "Revanth Dinesh", "url": "https://revanthdinesh.info/"}}</script>
+</head>
+<body>
+<header class="top"><a class="name" href="index.html">Revanth Dinesh</a><nav aria-label="Main"><a href="automation.html">Automation</a><a href="guides/food-product-pricing-calculator.html">Pricing calculator</a><a href="consulting.html">Consulting</a></nav></header>
+<div class="head"><h1>How I automated an ice cream business with AI</h1><p><span>Scoopful has three counters in Bengaluru and a very small team. Four AI jobs now do the daily reporting. This is what they do, what they are not allowed to do, and what I got wrong.</span></p><p class="by">By Revanth Dinesh, founder of Scoopful. 23 December 2026.</p></div>
+<main>
+
+<div class="text">
+<h2>The short version</h2>
+<p>Every morning, scheduled jobs running on Claude read yesterday's billing exports, new enquiries and the checks our counter staff filled in. They update our Google Sheets and send me one PDF. The tools are ordinary: a billing system (Petpooja), Google Sheets, a simple website and an AI assistant that can use them.</p>
+<p>It has been running since the second week of December 2026 and I am treating it as a pilot. I don't have a "hours saved" number yet, so I won't quote one.</p>
+</div>
+<h2>What runs each morning</h2>
+<div class="rows">
+<div class="row"><b>9:56 am</b><div><h3>Sales</h3><p>It takes two reports from the billing system: one by item, one by order. If the two don't agree, the message to me starts with a warning. Then it updates the sales sheet and the profit and loss sheet, reads its own entries back, and makes a PDF covering yesterday, the last seven days and the month so far.</p></div></div>
+<div class="row"><b>10:07 am</b><div><h3>Enquiries</h3><p>New business enquiries are logged with name, city and what they want. Simple ones get a first reply and a link to the right page. The rest are passed to me with the reason.</p></div></div>
+<div class="row"><b>10:26 am</b><div><h3>Operations</h3><p>It compares what each counter reported with what was billed: opening and closing checks, freezer temperatures, order photos, audits, deep cleaning. Each counter gets a score out of 100, and its staff get a page with at most five things to fix today.</p></div></div>
+<div class="row"><b>11:47 am</b><div><h3>One report</h3><p>The last job reads what the others wrote and sends a single PDF. The first pages are the headline and a numbered list of what needs me.</p></div></div>
+</div>
+<div class="text">
+<h2>What the AI is not allowed to do</h2>
+<p>These are written rules inside each job. They matter more than the jobs themselves.</p>
+<ul>
+<li><strong>It never quotes a price, a margin or a deal term.</strong> Any question about money comes to me.</li>
+<li><strong>It never pretends to be me.</strong> Every automated reply says it was sent by an AI assistant.</li>
+<li><strong>It stops.</strong> A lead gets at most three automatic replies. Complaints, legal questions, press and large orders are handed over straight away.</li>
+<li><strong>It must not approve or pay anything.</strong> Expense claims and missed attendance wait for my tick.</li>
+<li><strong>It only touches its own rows.</strong> In the accounts sheet it may rewrite entries it made, never anyone else's.</li>
+<li><strong>Posts go out only after I approve them.</strong> For Instagram I approve the video, the caption and the time. The job just publishes on schedule.</li>
+</ul>
+<h2>What I got wrong</h2>
+<h3>I built tools for me, not for the person using them</h3>
+<p>Our first operations workbook was too complicated, so it wasn't filled in properly, and for some weeks the data was unreliable. We split it into simple tabs. Automation on top of bad entries only gives you a neat report that is wrong.</p>
+<h3>I sent myself too many reports</h3>
+<p>Each job used to email me separately. I asked for one report instead. Now only the last job writes to me, and the others leave their results in the sheet.</p>
+<h3>I ran things more often than needed</h3>
+<p>The enquiry check started as an hourly job. It now runs once each morning.</p>
+<h3>"Paused" in a note is not paused</h3>
+<p>I once noted that a daily content job was on hold but never switched it off. It kept starting every day for weeks, reading the note and doing nothing. Check the schedule itself.</p>
+<h2>What is still done by people</h2>
+<p>Making ice cream, training staff, auditing counters, calling leads, and every decision about money. Stock is also not automated yet: figures still come from physical counts, and I have kept them out of my own report for now.</p>
+<h2>If you want to try this</h2>
+<ol>
+<li><strong>Start with the report you already make by hand.</strong> For most food businesses that is yesterday's sales.</li>
+<li><strong>Fix the input first.</strong> One simple form that staff really fill in beats five they skip.</li>
+<li><strong>Make it check itself.</strong> Compare two sources and shout when they differ.</li>
+<li><strong>Write the "never" list before you let it message anyone.</strong></li>
+<li><strong>Finish with one page that tells you what to do.</strong> A report nobody acts on is just more paperwork.</li>
+</ol>
+</div>
+<div class="cta"><h2>Running a food business on WhatsApp and memory?</h2><p>I can look at how your daily reporting works and tell you what I would automate first, and what I would leave alone.</p><div class="btns"><a class="btn" href="https://wa.me/919019414130?text=Hi%20Revanth%2C%20I%20read%20your%20site%20and%20want%20to%20talk%20about%20automating%20my%20daily%20reporting">Message me on WhatsApp</a><a class="btn line" href="consulting.html">Consulting and prices</a></div></div>
+</main>
+<footer><div><span>© 2026 Revanth Dinesh, Bengaluru</span><a href="index.html">Home</a><a href="https://scoopful.in">scoopful.in</a><a href="https://hungryblr.in">hungryblr.in</a><a href="https://www.linkedin.com/in/rd24">LinkedIn</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></footer>
+</body>
+</html>

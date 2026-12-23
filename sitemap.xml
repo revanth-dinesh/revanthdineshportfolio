@@ -1,21 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://revanthdinesh.info/</loc>
-    <lastmod>2026-09-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://revanthdinesh.info/privacy.html</loc>
-    <lastmod>2026-09-08</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://revanthdinesh.info/terms.html</loc>
-    <lastmod>2026-09-08</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
+  <url><loc>https://revanthdinesh.info/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://revanthdinesh.info/automation.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://revanthdinesh.info/consulting.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://revanthdinesh.info/guides/food-product-pricing-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://revanthdinesh.info/guides/contract-manufacturing-agreement-food.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://revanthdinesh.info/privacy.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://revanthdinesh.info/terms.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

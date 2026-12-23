@@ -1,0 +1,53 @@
+/* Shared styles for the inner pages. Colours and type match index.html. */
+:root{--paper:#F7F3EA;--soft:#FCFAF5;--ink:#211D17;--mid:#4A4438;--faint:#6E6456;--line:rgba(33,29,23,.16);--forest:#2B4A37;--deep:#1C3326;--stamp:#8A2F1F}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 1.06rem/1.75 'IBM Plex Sans',system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--deep);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap;padding:20px 24px;max-width:1120px;margin:auto}
+.top a{text-decoration:none;color:var(--ink);font-size:.95rem}
+.top a:hover{text-decoration:underline}
+.top .name{font:600 1.15rem 'Fraunces',Georgia,serif}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.head{background:var(--deep);color:var(--paper);padding:72px 24px 64px}
+.head>*{max-width:1072px;margin-inline:auto}
+.head h1{font:600 clamp(2.1rem,5.4vw,3.7rem)/1.08 'Fraunces',Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+.head p{font-size:1.15rem;line-height:1.65;color:#DDE5D9;margin-top:22px}
+.head p span{display:block;max-width:720px}
+.by{font-size:.92rem!important;color:#B9C6B6!important}
+main{max-width:1120px;margin:auto;padding:56px 24px 80px}
+.text{max-width:720px}
+h2{font:600 clamp(1.5rem,3vw,2rem)/1.2 'Fraunces',Georgia,serif;margin:60px 0 14px;text-wrap:balance}
+main>h2:first-child,main>.text:first-child>h2:first-child,.calc+.text>h2:first-child{margin-top:0}
+h3{font:600 1.18rem/1.35 'Fraunces',Georgia,serif;margin:30px 0 6px}
+p+p{margin-top:16px}
+.text p,.text li{color:var(--mid)}
+ul,ol{padding-left:1.25em;margin:14px 0}li{margin:8px 0}
+strong{color:var(--ink);font-weight:600}
+.rows{border-top:2px solid var(--ink);margin-top:22px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:6px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row b{font:500 1.25rem 'IBM Plex Mono',monospace;color:var(--forest)}
+.row h3{margin:0 0 6px}.row p{color:var(--mid);max-width:680px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:.98rem}
+th,td{text-align:left;padding:12px 18px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc{background:var(--soft);border:1px solid var(--line);padding:28px;margin:28px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;max-width:860px}
+.calc label{display:block;font-size:.95rem;font-weight:500;margin-bottom:14px}
+.calc input{display:block;width:100%;font:500 1.1rem 'IBM Plex Mono',monospace;padding:11px 12px;margin-top:5px;border:1px solid rgba(33,29,23,.4);background:#fff;color:var(--ink);border-radius:2px}
+.big{font:600 clamp(2.4rem,7vw,3.6rem)/1 'Fraunces',Georgia,serif;color:var(--forest);margin:4px 0 14px}
+.big.bad{color:var(--stamp)}
+.calc dl{display:grid;grid-template-columns:1fr auto;gap:7px 16px;font-size:.98rem}.calc dd{margin:0;font-variant-numeric:tabular-nums}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:22px}
+.prices>div{border-top:2px solid var(--ink);padding-top:18px}
+.prices .amt{font:600 2.1rem/1.1 'Fraunces',Georgia,serif;color:var(--forest);margin:6px 0 8px}
+.prices h3{margin:0}.prices p{color:var(--mid)}
+.cta{background:var(--deep);color:#DDE5D9;padding:34px 30px;margin-top:68px}
+.cta h2{margin:0 0 8px;color:var(--paper)}.cta p{max-width:640px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;background:var(--paper);color:var(--ink);padding:12px 22px;text-decoration:none;font-weight:500;border-radius:2px;border:1px solid var(--paper)}
+.btn.line{background:none;color:var(--paper)}.btn:hover{background:#CDE0CF;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px;color:var(--faint);font-size:.92rem}
+footer div{max-width:1072px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px}
+@media(max-width:760px){.row,.calc,.prices{grid-template-columns:1fr}.head{padding:48px 24px 44px}main{padding-top:42px}.calc{padding:20px}}

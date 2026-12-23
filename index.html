@@ -229,17 +229,6 @@ footer a:hover{color:var(--forest-deep);}
   .ledger-stats{flex-direction:column;}
   .lstat{border-right:none;border-bottom:1px solid var(--line);}
 }
-/* COOKIE BANNER */
-#cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:999;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 40px;font-size:.82rem;line-height:1.5;transition:transform .4s ease;}
-#cookie-banner.hidden{transform:translateY(110%);}
-#cookie-banner p{margin:0;color:#C9C2AE;}
-#cookie-banner a{color:#CDE0CF;text-underline-offset:3px;}
-.cookie-btns{display:flex;gap:10px;flex-shrink:0;}
-.cookie-btn{padding:8px 18px;border-radius:1px;font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:1px solid transparent;}
-.cookie-accept{background:var(--paper);color:var(--ink);border-color:var(--paper);}
-.cookie-decline{background:transparent;color:#C9C2AE;border-color:rgba(247,243,234,0.25);}
-@media(max-width:700px){#cookie-banner{flex-direction:column;align-items:flex-start;padding:18px 22px;}}
-
 /* CONTACT FORM */
 .contact-form{margin-top:40px;display:grid;gap:16px;max-width:560px;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
@@ -765,7 +754,7 @@ footer a:hover{color:var(--forest-deep);}
     </div>
     <button type="submit" class="form-submit" id="formSubmit">Send Message →</button>
     <div class="form-success" id="formSuccess" role="status">
-      Your message is ready but not sent yet. Press send in WhatsApp. If it did not open, <a id="sendWa" href="#" target="_blank" rel="noopener">open WhatsApp</a> or <a id="sendMail" href="#">send it by email</a>.
+      Your message is ready but not sent yet. Press send in WhatsApp. If it did not open, <button type="button" id="sendWa" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer">open WhatsApp</button> or <a id="sendMail" href="#">send it by email</a>.
     </div>
   </form>
   <div class="contact-links reveal">
@@ -847,31 +836,6 @@ document.addEventListener('click', (e) => {
   if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 70, behavior: 'smooth' }); }
 });
 
-// ── COOKIE CONSENT ────────────────────────────────────
-(function() {
-  if (localStorage.getItem('cookie_consent')) return;
-  const banner = document.createElement('div');
-  banner.id = 'cookie-banner';
-  banner.setAttribute('role', 'region');
-  banner.setAttribute('aria-label', 'Cookie consent');
-  banner.innerHTML = `
-    <p>This site uses a single cookie to remember your preferences. No advertising or tracking without your consent. <a href="/privacy.html">Privacy Policy</a></p>
-    <div class="cookie-btns">
-      <button class="cookie-btn cookie-accept" id="cookieAccept">Accept</button>
-      <button class="cookie-btn cookie-decline" id="cookieDecline">Decline</button>
-    </div>`;
-  document.body.appendChild(banner);
-  function dismiss(val) {
-    localStorage.setItem('cookie_consent', val);
-    banner.classList.add('hidden');
-    setTimeout(() => banner.remove(), 500);
-    if (val === 'accepted' && typeof gtag !== 'undefined') {
-      gtag('consent', 'update', { analytics_storage: 'granted' });
-    }
-  }
-  document.getElementById('cookieAccept').onclick = () => dismiss('accepted');
-  document.getElementById('cookieDecline').onclick = () => dismiss('declined');
-})();
 
 // ── CONTACT FORM VALIDATION ──────────────────────────
 const form = document.getElementById('contactForm');
@@ -917,7 +881,8 @@ if (form) {
     const text = `Hi Revanth, I'm ${name} (${email}).\nAbout: ${topic}\n\n${message}`;
     const wa = 'https://wa.me/919019414130?text=' + encodeURIComponent(text);
     const mail = 'mailto:scoopsnswirlsicecream@gmail.com?subject=' + encodeURIComponent('[revanthdinesh.info] ' + topic) + '&body=' + encodeURIComponent(text);
-    document.getElementById('sendWa').href = wa;
+    // A button, not a link, so the visitor's message never appears in analytics link tracking.
+    document.getElementById('sendWa').onclick = () => window.open(wa, '_blank', 'noopener');
     document.getElementById('sendMail').href = mail;
     document.getElementById('formSuccess').style.display = 'block';
     window.open(wa, '_blank', 'noopener');
@@ -926,17 +891,7 @@ if (form) {
   });
 }
 
-// ── ANALYTICS (Google Analytics 4 — replace GA_MEASUREMENT_ID) ──
-// Uncomment and replace GA_MEASUREMENT_ID once you have your tracking ID:
-// window.dataLayer = window.dataLayer || [];
-// function gtag(){dataLayer.push(arguments);}
-// gtag('js', new Date());
-// gtag('consent', 'default', { analytics_storage: 'denied' }); // GDPR: default denied
-// const gaScript = document.createElement('script');
-// gaScript.async = true;
-// gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID';
-// document.head.appendChild(gaScript);
-// gtag('config', 'GA_MEASUREMENT_ID', { anonymize_ip: true });
 </script>
+<script src="analytics.js"></script>
 </body>
 </html>
